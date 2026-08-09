@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staffing Solutions by Sarah — Moodboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --deep: #151918;
+    --graphite: #292F2F;
+    --mineral: #777974;
+    --taupe: #8A8175;
+    --bone: #ECE7DE;
+    --metal: #A68F62;
+    --sage: #3D554B;
+    --green: #3D7A65;
+    --light: #F2EEE7;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--deep);
+    color: var(--light);
+    font-family: 'Manrope', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .mono { font-family: 'DM Mono', monospace; }
+
+  /* ---------- Masthead ---------- */
+  .mast {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 clamp(1.5rem, 6vw, 6rem) clamp(3rem, 8vw, 7rem);
+    overflow: hidden;
+  }
+  .mast::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(60% 40% at 70% 20%, rgba(61,85,75,.55), transparent 60%),
+      radial-gradient(40% 35% at 20% 75%, rgba(166,143,98,.18), transparent 55%),
+      linear-gradient(160deg, rgba(21,25,24,.2), rgba(21,25,24,1) 70%);
+    filter: blur(30px);
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .mast::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(242,238,231,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,238,231,.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(70% 60% at 50% 100%, #000, transparent 80%);
+  }
+  @keyframes drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+  }
+  .mast__index {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font: 500 .62rem/1 'DM Mono', monospace;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 2.2rem;
+  }
+  .mast__index i {
+    width: 42px; height: 1px;
+    background: var(--green);
+    box-shadow: 0 0 12px rgba(61,122,101,.8);
+  }
+  .mast h1 {
+    position: relative;
+    max-width: 20ch;
+    font-size: clamp(2.6rem, 7vw, 6.2rem);
+    font-weight: 600;
+    letter-spacing: -.055em;
+    line-height: .92;
+    margin-bottom: 1.8rem;
+  }
+  .mast h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--light), var(--metal) 60%, var(--sage));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .mast__sub {
+    position: relative;
+    max-width: 46ch;
+    color: rgba(242,238,231,.66);
+    font-size: clamp(.95rem, 1.3vw, 1.15rem);
+    line-height: 1.6;
+    letter-spacing: -.01em;
+  }
+  .mast__meta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem;
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(242,238,231,.14);
+  }
+  .mast__meta span {
+    font: 500 .6rem/1.5 'DM Mono', monospace;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .mast__meta b { display: block; color: var(--light); font-weight: 500; margin-top: .4rem; letter-spacing: .06em; }
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding: clamp(4rem, 10vw, 9rem) clamp(1.5rem, 6vw, 6rem);
+    position: relative;
+  }
+  .section--graphite { background: var(--graphite); }
+  .section--bone { background: var(--bone); color: var(--deep); }
+  .section__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.4rem;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+  }
+  .section__no {
+    font: 500 .66rem/1 'DM Mono', monospace;
+    letter-spacing: .2em;
+    color: var(--green);
+  }
+  .section__title {
+    font-size: clamp(1.6rem, 3.5vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+  }
+  .section__title small {
+    display: block;
+    margin-top: .7rem;
+    font: 500 .62rem/1.5 'DM Mono', monospace;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .section--bone .section__title small { color: var(--mineral); }
+
+  /* ---------- Material strips ---------- */
+  .materials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+  .material {
+    position: relative;
+    height: clamp(220px, 32vw, 340px);
+    border-radius: 14px;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    border: 1px solid rgba(242,238,231,.12);
+  }
+  .material__label {
+    font: 500 .62rem/1 'DM Mono', monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(242,238,231,.85);
+    position: relative;
+    z-index: 3;
+  }
+  .material__label small { display: block; margin-top: .45rem; color: rgba(242,238,231,.5); letter-spacing: .06em; }
+
+  .m--deep { background: radial-gradient(120% 90% at 30% 0%, #1c2220, var(--deep) 60%); }
+  .m--graphite {
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.06), transparent 40%),
+      radial-gradient(120% 100% at 80% 100%, #313838, var(--graphite) 65%);
+  }
+  .m--mineral {
+    background:
+      linear-gradient(160deg, #8a8d88, var(--mineral) 55%, #5d615f);
+    box-shadow: inset 0 0 40px rgba(0,0,0,.35);
+  }
+  .m--taupe { background: linear-gradient(150deg, #9d9587, var(--taupe) 55%, #6f675c); }
+  .m--bone { background: linear-gradient(160deg, #f7f4ed, var(--bone) 60%, #d9d2c4); }
+  .m--metal {
+    background:
+      repeating-linear-gradient(75deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px),
+      linear-gradient(140deg, #c0a878, var(--metal) 45%, #7d6647);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.25);
+  }
+  .m--sage {
+    background: radial-gradient(100% 80% at 50% 20%, #4a6658, var(--sage) 55%, #2b3b34);
+    filter: saturate(.9);
+  }
+  .m--green {
+    background: radial-gradient(80% 80% at 50% 30%, #58a187, var(--green) 60%, #28523f);
+    box-shadow: inset 0 0 30px rgba(0,0,0,.3);
+  }
+  .m--light { background: radial-gradient(120% 90% at 50% 0%, #ffffff, var(--light) 55%, #dcd6c9); }
+
+  /* ---------- Swatch / relation ---------- */
+  .relation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .chip {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(242,238,231,.14);
+    background: var(--graphite);
+  }
+  .chip__sw { height: 72px; }
+  .chip__meta { padding: .8rem 1rem; }
+  .chip__name { font: 500 .62rem/1 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+  .chip__hex { margin-top: .45rem; font: 400 .6rem/1.4 'DM Mono', monospace; color: var(--taupe); }
+  .chip--dark .chip__meta { color: var(--light); }
+  .chip--bone .chip__meta { color: var(--deep); }
+
+  /* ---------- Scene mock ---------- */
+  .scene {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(242,238,231,.16);
+    box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  }
+  .scene__bg {
+    position: absolute;
+    inset: -8%;
+    background:
+      radial-gradient(50% 45% at 72% 22%, rgba(61,85,75,.6), transparent 60%),
+      radial-gradient(45% 40% at 18% 80%, rgba(166,143,98,.22), transparent 55%),
+      linear-gradient(140deg, #1d2422, var(--deep) 60%, #101413);
+  }
+  .scene__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(242,238,231,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242,238,231,.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 75%, transparent);
+  }
+  .scene__line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    box-shadow: 0 0 18px rgba(61,122,101,.7);
+    transform-origin: left;
+  }
+  .scene__line--1 { top: 58%; left: 6%; width: 60%; transform: rotate(-14deg); }
+  .scene__line--2 { top: 34%; left: 55%; width: 42%; transform: rotate(38deg); opacity: .5; }
+  .scene__frame {
+    position: absolute;
+    border: 1px solid rgba(166,143,98,.4);
+    box-shadow: inset 0 0 0 14px rgba(242,238,231,.03);
+  }
+  .scene__frame--1 { top: 12%; right: -4%; width: 46%; height: 62%; transform: skewY(-12deg); }
+  .scene__frame--2 { right: 2%; bottom: -14%; width: 36%; height: 48%; transform: skewY(-12deg); }
+  .scene__orb {
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 4px solid var(--green);
+    border-radius: 50%;
+    background: var(--deep);
+    box-shadow: 0 0 20px rgba(61,122,101,.8), inset 0 0 6px rgba(61,122,101,.6);
+  }
+  .scene__orb--1 { top: 54%; left: 34%; }
+  .scene__orb--2 { top: 22%; right: 16%; opacity: .55; }
+  .scene__mark {
+    position: absolute;
+    top: 16%; right: 8%;
+    width: clamp(60px, 8vw, 110px);
+    height: clamp(80px, 11vw, 150px);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(166,143,98,.5);
+    background: linear-gradient(140deg, rgba(242,238,231,.14), rgba(21,25,24,.5) 60%);
+    transform: rotate(6deg);
+    backdrop-filter: blur(6px);
+  }
+  .scene__mark svg { width: 52%; height: 70%; }
+  .scene__copy {
+    position: absolute;
+    left: clamp(1.4rem, 4vw, 3.5rem);
+    bottom: clamp(1.4rem, 4vw, 3rem);
+    max-width: 40ch;
+  }
+  .scene__eyebrow {
+    font: 500 .6rem/1 'DM Mono', monospace;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: .8rem;
+  }
+  .scene__copy h3 {
+    font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+  }
+  .scene__copy p {
+    margin-top: .7rem;
+    color: rgba(242,238,231,.62);
+    font-size: clamp(.82rem, 1.1vw, .95rem);
+    line-height: 1.55;
+  }
+  .scene__tag {
+    position: absolute;
+    top: 1.2rem; left: 1.2rem;
+    display: flex; align-items: center; gap: .5rem;
+    font: 500 .58rem/1 'DM Mono', monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(242,238,231,.7);
+  }
+  .scene__tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(61,122,101,.9); }
+
+  /* ---------- Layering ---------- */
+  .bands {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(.8rem, 2vw, 1.5rem);
+  }
+  .band {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(242,238,231,.14);
+  }
+  .band__bar { height: 140px; position: relative; }
+  .band__bar--fg { background: linear-gradient(200deg, #2c3431, #101413); }
+  .band__bar--fg::after {
+    content: ''; position: absolute; left: 8%; right: 8%; top: 45%;
+    height: 4px; background: linear-gradient(90deg, transparent, var(--metal), transparent);
+    transform: skewX(-18deg);
+  }
+  .band__bar--human { background: linear-gradient(160deg, var(--taupe), #5c554a); }
+  .band__bar--field { background: linear-gradient(170deg, var(--mineral), #4d514f); }
+  .band__bar--far {
+    background: radial-gradient(70% 90% at 50% 40%, rgba(61,85,75,.9), var(--deep));
+  }
+  .band__bar--far::after {
+    content: ''; position: absolute; bottom: 18%; left: 38%; width: 26%; height: 3px;
+    background: var(--green); box-shadow: 0 0 14px rgba(61,122,101,.8);
+  }
+  .band__meta { padding: 1rem 1.1rem; background: var(--graphite); }
+  .band__name { font: 500 .64rem/1 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .band__meta small { display: block; margin-top: .5rem; color: var(--taupe); font: 400 .6rem/1.5 'DM Mono', monospace; }
+
+  /* ---------- Vibe notes ---------- */
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .note {
+    padding: 1.4rem 1.5rem;
+    border-radius: 12px;
+    background: rgba(242,238,231,.04);
+    border: 1px solid rgba(242,238,231,.12);
+  }
+  .note b {
+    display: block;
+    font: 500 .68rem/1 'DM Mono', monospace;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: .8rem;
+  }
+  .note p { color: rgba(242,238,231,.72); font-size: .9rem; line-height: 1.6; }
+  .section--bone .note { background: rgba(21,25,24,.05); border-color: rgba(21,25,24,.14); }
+  .section--bone .note p { color: rgba(21,25,24,.7); }
+
+  /* ---------- Footer ---------- */
+  .foot {
+    padding: 3rem clamp(1.5rem, 6vw, 6rem);
+    border-top: 1px solid rgba(242,238,231,.14);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font: 500 .6rem/1 'DM Mono', monospace;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .foot b { color: var(--green); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .bands { grid-template-columns: 1fr 1fr; }
+    .section__head { flex-direction: column; gap: .8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="mast">
+  <div class="mast__index"><i></i>Moodboard · Working World</div>
+  <h1>Luminous work.<br>Material truth.<em> Human value.</em></h1>
+  <p class="mast__sub">
+    The right person changes the whole system. Industrial precision supplies the
+    grammar; light, material and atmosphere carry the human consequence. This is
+    the tone the site is built around — never flat, never beige-and-green,
+    always dimensional and warm.
+  </p>
+  <div class="mast__meta">
+    <span>Palette<b>8 materials</b></span>
+    <span>Motion<b>Spatial, scrubbed</b></span>
+    <span>Depth<b>4 bands</b></span>
+    <span>Signal<b>1 live point</b></span>
+  </div>
+</header>
+
+<!-- ============ MATERIALS ============ -->
+<section class="section">
+  <div class="section__head">
+    <span class="section__no">01</span>
+    <div class="section__title">Materials — how the world feels<small>Not colours on a page. Surfaces, light and weight.</small></div>
+  </div>
+  <div class="materials">
+    <div class="material m--deep"><span class="material__label">Deep field<small>thresholds · cinematic depth</small></span></div>
+    <div class="material m--graphite"><span class="material__label">Warm graphite<small>structure · navigation</small></span></div>
+    <div class="material m--mineral"><span class="material__label">Mineral grey<small>machinery · stone</small></span></div>
+    <div class="material m--taupe"><span class="material__label">Smoked taupe<small>human · editorial rooms</small></span></div>
+    <div class="material m--bone"><span class="material__label">Warm bone<small>daylight · reading</small></span></div>
+    <div class="material m--metal"><span class="material__label">Brushed metal<small>precision detail</small></span></div>
+    <div class="material m--sage"><span class="material__label">Dark sage<small>atmosphere · shadow hint</small></span></div>
+    <div class="material m--green"><span class="material__label">Signal green<small>one live point only</small></span></div>
+    <div class="material m--light"><span class="material__label">Light<small>type · concealed glow</small></span></div>
+  </div>
+</section>
+
+<!-- ============ SCENE ============ -->
+<section class="section section--graphite">
+  <div class="section__head">
+    <span class="section__no">02</span>
+    <div class="section__title">The blend — in context<small>How the colours sit together, lit, layered and moving.</small></div>
+  </div>
+  <div class="scene">
+    <div class="scene__tag"><i></i>Working World · H1 arrival</div>
+    <div class="scene__bg"></div>
+    <div class="scene__grid"></div>
+    <div class="scene__frame scene__frame--1"></div>
+    <div class="scene__frame scene__frame--2"></div>
+    <div class="scene__line scene__line--1"></div>
+    <div class="scene__line scene__line--2"></div>
+    <div class="scene__orb scene__orb--1"></div>
+    <div class="scene__orb scene__orb--2"></div>
+    <div class="scene__mark">
+      <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#A68F62" stroke-width="5" stroke-linejoin="round">
+          <path d="M50 6 L86 26 L86 78 L50 134 L14 78 L14 26 Z"/>
+          <path d="M50 6 L50 134 M14 26 L86 78 M14 78 L86 26"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scene__copy">
+      <p class="scene__eyebrow">Match found.</p>
+      <h3>The right person changes the whole system.</h3>
+      <p>Recruitment judgment for the people and industries that keep Ontario moving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYERING ============ -->
+<section class="section">
+  <div class="section__head">
+    <span class="section__no">03</span>
+    <div class="section__title">Depth — every frame is layered<small>Foreground threshold · human plane · operating field · far light.</small></div>
+  </div>
+  <div class="bands">
+    <div class="band">
+      <div class="band__bar band__bar--fg"></div>
+      <div class="band__meta"><span class="band__name">Foreground</span><small>beams · glass · tools — parallax 1.5×</small></div>
+    </div>
+    <div class="band">
+      <div class="band__bar band__bar--human"></div>
+      <div class="band__meta"><span class="band__name">Human / action</span><small>person · evidence · conversation</small></div>
+    </div>
+    <div class="band">
+      <div class="band__bar band__bar--field"></div>
+      <div class="band__meta"><span class="band__name">Operating field</span><small>the system that gives meaning</small></div>
+    </div>
+    <div class="band">
+      <div class="band__bar band__bar--far"></div>
+      <div class="band__meta"><span class="band__name">Far light</span><small>destination · the one signal point</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIBE ============ -->
+<section class="section section--bone">
+  <div class="section__head">
+    <span class="section__no">04</span>
+    <div class="section__title">The vibe — rules that keep it honest<small>What makes it feel like work, not decoration.</small></div>
+  </div>
+  <div class="notes">
+    <div class="note">
+      <b>Light first</b>
+      <p>Luminous warm mineral, bone and glass define the default. Deep graphite is selective contrast — never the whole site.</p>
+    </div>
+    <div class="note">
+      <b>One signal</b>
+      <p>Green exists as a single live point, focus edge or reflected line. Outside the protected logo, never a wash or button fill.</p>
+    </div>
+    <div class="note">
+      <b>Material truth</b>
+      <p>Every surface reads as something real: brushed metal, frosted glass, weathered stone. Nothing floats as flat colour.</p>
+    </div>
+    <div class="note">
+      <b>Dark sage air</b>
+      <p>The subtle sage you like lives in shadow and atmosphere — a soft green breath in the depth, not on the interface.</p>
+    </div>
+    <div class="note">
+      <b>Movement is travel</b>
+      <p>Scroll controls a camera through rooms and thresholds. The stage stays screen-sized; the world moves laterally and in depth.</p>
+    </div>
+    <div class="note">
+      <b>Human at the centre</b>
+      <p>Copy sits on quiet plates. People, tools and evidence own the focal plane. The mark resolves only where it earns meaning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <span>Staffing Solutions <b>by Sarah</b></span>
+  <span>Working draft · not approved</span>
+</footer>
+
+</body>
+</html>

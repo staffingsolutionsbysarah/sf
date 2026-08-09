@@ -1,7 +1,7 @@
-# Staffing Solutions by Sarah — Frame 4 to Frame 5
+# Staffing Solutions by Sarah
 
-Lightweight motion prototype for the approved transition from `Match found.`
-to the docked liquid-glass navigation and Working World hero.
+Local React/Vite reference and recovery source for the approved introduction and
+locked Staffing Solutions direction.
 
 ## Run locally
 
@@ -17,18 +17,36 @@ npm run build
 npm run preview
 ```
 
-Click anywhere in the prototype or press Space to replay the transition.
+Use `Skip intro` to resolve immediately. Local development includes
+`Replay intro` for motion review; production builds do not render that control.
 
-## Scope
+## Source of truth
 
-- Frame 4 remains an opaque warm field with no website content.
-- One persistent search capsule moves upward and becomes the navigation shell.
-- Frame 5 appears only after the navigation finishes docking.
-- The exact supplied logo SVG and approved Frame 4/Frame 5 images are reused.
-- No later site sections, forms, backend, analytics, or deployment are included.
+Read, in order:
 
-## Known limitation
+1. `AGENTS.md`
+2. `CHECKPOINT.md`
+3. `DESIGN_BRIEF.md`
+4. `DECISION_LEDGER.md`
+5. `outputs/site-frame/LOCKED_DIRECTION/README.md`
+6. `SITE_FRAME.md`
 
-This is a motion-review prototype built from approved still references. The
-warm field beneath the moving shell is reconstructed after the Frame 4 still
-releases; final production texture continuity remains subject to visual approval.
+The canonical visual package is:
+
+`outputs/site-frame/LOCKED_DIRECTION/`
+
+Earlier site-frame boards and the rejected July 24 Employers implementation are
+retired and must not be restored as active references.
+
+## Current build boundary
+
+- Instatic MCP is the primary draft-building surface.
+- 21st.dev MCP is the approved component-mining surface.
+- Local React/Vite and Figma are references, not the active build target.
+- Green is restricted to the exact protected logo, except for the optional tiny
+  dark-sage atmospheric hint defined in `DESIGN_BRIEF.md`.
+- The five current generated colour plates are listed in `DESIGN_BRIEF.md`.
+- The next task is the private Instatic refinement and final visual review
+  defined in `CHECKPOINT.md`.
+- Final copy, final media approval, integrations, forms, backend, analytics,
+  deployment, staging, commits, and pushes require separate authorization.

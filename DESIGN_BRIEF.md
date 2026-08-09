@@ -1,137 +1,209 @@
-# Staffing Solutions by Sarah
+# Staffing Solutions by Sarah — Locked Design Brief
 
-> **Latest approved direction:** Follow `PRODUCTION_HANDOFF.md` for the current
-> preloader timing, search-query logic, palette balance, hero framing, and
-> Blender approval gate. It overrides any conflicting early concept language
-> below.
+Date locked: 2026-07-24
 
-## Scope
+## Design read
 
-Design and implement only two connected homepage states:
+Founder-led recruitment experience for employers and professionals across
+manufacturing, skilled trades, construction, engineering, operations, supply
+chain, leadership, accounting/finance, and professional support.
 
-1. Preloader
-2. Main hero
-
-Do not build later homepage sections, secondary pages, forms, or production backend work.
-
-## Design Read
-
-Founder-led recruitment landing experience for Canadian manufacturing and skilled-trades employers and candidates. Premium, calm, architectural, dimensional, and human. Avoid generic recruitment-template visuals.
+The site is premium, editorial, architectural, dimensional, precise, and human.
+It borrows the discipline of a major product-release film without copying a
+technology brand or turning people into products.
 
 Design dials:
 
-- DESIGN_VARIANCE: 8
-- MOTION_INTENSITY: 7
-- VISUAL_DENSITY: 4
+- Design variance: 8/10
+- Motion intensity: 7/10
+- Visual density: 4/10
+- Default luminance: light-to-midtone, with dark contrast used selectively
 
-## Visual Language
+## Core visual thesis
 
-- Warm stone: `#D8D3CA`
-- Light surface: `#ECE7DE`
-- Warm graphite: `#292F2F`
-- Primary dark text: `#222827`
-- Light text: `#F2EEE7`
-- Warm metallic detail: `#A68F62`
-- Dark sage: `#4B635E`
-- Brand green: `#3D7A65`
+`The right person changes the whole system.`
 
-Green is restrained. Use it for the logo, selected nodes, active states, and small highlights. No green section backgrounds, neon glow, generic gradients, or glass-card dashboard styling.
+Industrial precision supplies the grammar: tolerance, evidence, sequence,
+material truth, cause, effect, and accountable handoff. Other sectors receive
+credible environments instead of being forced into factory imagery.
 
-Use `/Users/TTTG/Sites/Assets/visuals.png` as the primary composition reference. Treat `/Users/TTTG/Sites/Assets/staffing_solutions_preloader.html` as an early prototype only. Do not read, copy, publish, or import the two large Pinterest-capture HTML files.
+## Locked colour system — Veridian Gold (2026-08-01)
 
-## Preloader Experience
+Ja locked the Veridian Gold palette on 2026-08-01. It supersedes the
+2026-07-27 white/ink/safety-yellow correction.
 
-The full viewport opens in a warm architectural environment with studio lighting, natural shadow, depth, and a restrained connected-particle structure.
+| Token | Colour | Hex | Role |
+|---|---|---|---|
+| Velvet Deep | Dark sage green | `#1C2E26` | Ambient depth, glass illumination, layered shadows |
+| Matte Obsidian | Obsidian black | `#070709` | Canvas, thresholds, footer, primary background |
+| Ice Emerald | Vibrant emerald | `#34D399` | Live states, active navigation, verified success (micro-dose) |
+| Brushed Champagne | Metallic gold | `#D4AF37` | Hardware, thin bevels, icons, fasteners, sparse text accent |
 
-`Searching for...` sits outside and above the search box. It never appears inside the box.
+Layering rule — one colour never overwhelms another. Layered exactly as the
+Veridian Gold mood board sits: one dominant canvas, one ambient depth, one
+micro-dose signal, and gold as physical hardware, never a background.
 
-Motion sequence:
+- Obsidian is the continuous canvas and primary dark. It must never collapse
+  into pure black or erase material detail.
+- Velvet Deep appears as ambient light volumes, glass backlight, reflected
+  shadow, and controlled depth. It is never a flat green section or an
+  oversized green button.
+- Ice Emerald communicates real active state only: verified live states,
+  focus treatments, active navigation, success signals, restrained glow. It is
+  not a meaningless dot on every section.
+- Brushed Champagne is hardware: thin bevels, icons, fasteners, tool details,
+  rails, selected typographic rules. It is never a gold page background, gold
+  gradient wash, or universal button colour. Gold needs texture and direction
+  to read as metal, not flat mustard.
+- Liquid glass surfaces use `rgba(255,255,255,0.03)` with `blur(16px)`,
+  internal highlight, a restrained champagne bevel, and Velvet Deep backlight.
+- Reduced-transparency views replace glass with a solid obsidian surface.
 
-1. Search icon appears.
-2. Rounded search box grows horizontally from a compact state.
-3. Near-match phrases animate inside the box.
-4. Phrases initially feel random, then increasingly close to the brand.
-5. Pacing accelerates as the search becomes more precise.
-6. Search resolves exactly to `Staffing Solutions by Sarah`.
-7. Brand logo appears beside the resolved name.
-8. Logo and brand lockup move upward into their final navbar position.
-9. Search object transforms into the persistent liquid-glass navbar.
-10. Environment continues directly into the hero with no hard cut or page reload.
+Canvas luminance: the immersive experience runs light-first with layered dark
+contrast. A light base canvas carries the Veridian material language; dark
+fields and thresholds are layered in properly, never as gloomy full-page
+wash. Both live in the same continuous canvas with no section cut-offs.
 
-Suggested near-match montage:
+Environmental media carries controlled colour through real industrial
+materials and light. Do not force every route into one flat monochrome grade.
 
-- Staffing Support
-- Talent Solutions
-- Recruitment Support
-- Workforce Solutions
-- Talent Support
-- Staffing Services
-- Recruitment Solutions
-- Staffing Solutions
-- Staffing Solutions by Sarah
+Never use:
 
-Do not present the near matches as errors. They should feel like an intelligent search narrowing toward the correct result.
+- A second brand colour competing with the four locked tokens
+- Flat green page sections or oversized green buttons
+- Green washes that read as decoration instead of light
+- Gold borders lining every card or frame
+- Beige-and-green page identity
+- Decorative gradient blobs, auroras, neon, or particles
+- Black-and-white, grayscale, or desaturated industrial photography as the
+  production visual system
 
-Include an immediately visible `Skip intro` control. Returning-visitor and reduced-motion modes should resolve rapidly to the final brand state.
+## Current generated visual pack
 
-## Liquid-Glass Navbar
+These are the current private Instatic proof assets and the only generated
+route plates that should be used until Ja reviews or replaces them:
 
-The transformed search object becomes one persistent physical glass object.
+- `output/imagegen/home-working-world.png`
+  - Home arrival and working-world depth
+- `output/imagegen/employer-operating-capacity.png`
+  - Employer operating pressure and restored-capacity scenes
+- `output/imagegen/candidate-capability.png`
+  - Candidate capability, skilled work, and honest Jobs states
+- `output/imagegen/process-evidence.png`
+  - Search evidence, judgment, Process, and About support scenes
+- `output/imagegen/cross-sector-threshold.png`
+  - Cross-sector movement, Jobs threshold, and utility-route depth
 
-- Fixed while scrolling
-- Same dimensions and spacing through all states
-- Blur, inner refraction, thin highlights, and controlled transparency
-- Light text over dark scenes
-- Dark text over bright scenes
-- Increased opacity over detailed photography or video
-- Contrast changes must be driven by explicit section theme states, not unreliable live pixel sampling
-- No oversized pill navigation and no generic glassmorphism cards
+Instatic copies live under `/uploads/sf-assets/` using the same filenames.
+Each desktop scene may combine three plates as foreground, action, and
+background layers. Mobile and reduced-motion views use a deliberate static
+composition.
 
-Desktop navigation:
+The pack is coloured through safety yellow, burnt orange, restrained deep red,
+steel, white, and graphite materials. Those environmental colours do not
+automatically become UI tokens. The images are current working media, not final
+production-media approval.
 
-- Brand lockup
-- Candidates
-- Employers
-- About Sarah
-- Process
-- Jobs
-- Contact
-- One primary CTA
+Do not:
 
-Navigation stays on one line and remains under 80px high.
+- replace the pack with monochrome factory imagery;
+- repeat one plate across every scene;
+- use the storyboard contact sheets as full-bleed production media;
+- generate synthetic Sarah imagery;
+- treat Pinterest, Awwwards, Stitch, or other examples as the site direction;
+- introduce blobs, floating shapes, fake dashboards, fake job cards, profile
+  walls, hard-hat montages, staged handshakes, or people-scanning metaphors.
 
-## Main Hero
+## Protected introduction
 
-The hero is the resolved continuation of the preloader environment.
+- Opaque ink field before website visibility
+- Controlled role-search reel
+- Brand resolves to `Staffing Solutions by Sarah`
+- `Match found.` confirmation
+- One persistent capsule transforms into the navigation
+- Working World appears only after docking
+- No curtain, wipe, hard cut, reload, or duplicated shell
+- Exact protected SS SVG only
+- Skip, returning visitor, visibility pause, mobile, and reduced motion
+- Development-only replay control
 
-Left side:
+## Spatial motion language
 
-- Working headline: `The Right People. Real Solutions.`
-- Short support line focused on staffing and recruitment for employers and professionals
-- Primary actions: `Find Work` and `Find Talent`
+Physical scrolling may control progress, but the visible stage does not travel
+vertically.
 
-Right side:
+Use:
 
-- Dimensional connected-talent sculpture
-- Nodes represent people, roles, and employers
-- Slow weighted motion
-- Restrained pointer response
-- Natural studio lighting
-- No neon glow
+- Threshold pushes
+- Lateral room slides
+- Low inspection tracks
+- Evidence push-ins
+- Controlled context pull-outs
+- Restrained half-orbit
+- Restrained crane
+- Foreground occlusion and parallax
+- Settled handoffs with continuous velocity
 
-The full hero, headline, support line, and both actions must fit inside the initial desktop viewport.
+Do not use:
 
-## Motion and Accessibility
+- Ordinary stacked-section movement
+- Map zoom hops or seam reversals
+- Motion that exists only as text fades
+- Decorative blobs, particles, HR circles, gears, or puzzle metaphors
+- Large whole-page scaling tricks
 
-- Animate transforms and opacity only where practical
-- No scroll event handlers tied to React state
-- Reduced motion must stop continuous canvas/WebGL movement
-- Pause animation when the page is hidden
-- Search updates must not spam assistive technology
-- Keyboard-visible skip control
-- Strong focus states and WCAG AA contrast
-- Mobile layout collapses deliberately to one column
+## Interface
 
-## Deliverable
+- The navigation is the same physical glass capsule created by the introduction.
+- Navigation contrast changes through explicit scene states.
+- Copy and controls remain live HTML.
+- Job facts, booking, contact, legal, and accessibility content outrank cinematic
+  composition.
+- Focus states meet WCAG AA using ink or the currently approved signal token;
+  never protected-logo green or the optional atmospheric sage.
 
-Produce one locally runnable high-fidelity interactive prototype for the preloader-to-hero transition. Include a short README with run instructions and known limitations.
+## People and source integrity
+
+- Sarah appears only through approved real photography or footage.
+- No synthetic founder imagery.
+- Every sketched person, mannequin, simplified 3D figure, or conceptual woman
+  shown in a storyboard is a composition placeholder only. It must not appear
+  in the final Instatic site.
+- Non-Sarah production people may be generated or edited only when the result
+  reads as natural working-action media and passes visual review for anatomy,
+  hands, tools, PPE, task accuracy, environment, and sector credibility.
+- Prefer human-scale action and evidence over posed portraits. Anonymous hands,
+  tools, work surfaces, and credible operating context are acceptable when they
+  communicate capability without inventing identity.
+- No unsupported founder duration, metrics, jobs, compensation, services, or
+  outcomes.
+- Candidates retain agency and dignity; they are not scanned, catalogued, or
+  treated as components.
+- Employers see operating evidence and judgment, not generic staffing promises.
+
+### Production asset pipeline
+
+1. Storyboards establish composition, depth, route meaning, and motion intent.
+2. Image and 3D generators create production candidates from that approved
+   intent.
+3. Editors handle compositing, cleanup, colour, crops, continuity, and mobile
+   versions.
+4. Every candidate is visually inspected before it enters Instatic.
+5. Instatic receives only approved production candidates and honest static
+   fallbacks.
+6. GSAP and ScrollTrigger animate the approved layers. They do not turn a rough
+   sketch into a final asset.
+
+## Mobile and reduced motion
+
+- Mobile uses deliberate portrait recomposition, not a centre-cropped desktop
+  frame presented as finished work.
+- Reduced motion presents readable approved stills in normal document order.
+- No content depends on motion to become accessible.
+
+## Canonical references
+
+- Approved intro: `outputs/preloader-storyboard/`
+- Locked full-site direction:
+  `outputs/site-frame/LOCKED_DIRECTION/`
+- Exact protected logo: `ss-logo-3d/logo.svg`

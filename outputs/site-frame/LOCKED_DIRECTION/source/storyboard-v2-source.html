@@ -1,0 +1,1215 @@
+<!doctype html>
+<!--
+  LOCKED DIRECTION NOTE:
+  These source plates preserve the approved spatial composition. Final production
+  must be colour-graded lighter and less green. Green cannot read as the website's
+  overall colour approach; outside the protected mark, use only one small
+  live-state signal in a normal composition.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Staffing Solutions by Sarah — Storyboard V2</title>
+  <style>
+    :root {
+      --field: #111514;
+      --graphite: #292f2f;
+      --mineral: #777974;
+      --taupe: #8a8175;
+      --bone: #ece7de;
+      --metal: #a68f62;
+      --light: #f2eee7;
+      --signal: #3d7a65;
+      --muted: #a8aaa4;
+      --rule: rgba(242, 238, 231, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 2400px;
+      min-height: 1400px;
+      overflow: hidden;
+      background: var(--field);
+      color: var(--light);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      text-rendering: geometricPrecision;
+    }
+
+    body { position: relative; }
+
+    .board {
+      width: 2400px;
+      height: 1400px;
+      padding: 72px 78px 66px;
+      position: relative;
+      background:
+        radial-gradient(circle at 78% 6%, rgba(166, 143, 98, 0.10), transparent 26%),
+        linear-gradient(138deg, #121615 0%, #191d1c 56%, #111413 100%);
+      overflow: hidden;
+    }
+
+    .board::after {
+      content: "";
+      position: absolute;
+      left: 78px;
+      right: 78px;
+      bottom: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule), transparent);
+    }
+
+    .header {
+      height: 176px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: start;
+      position: relative;
+      z-index: 3;
+    }
+
+    .kicker {
+      color: #b9bbb5;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 1560px;
+      font-size: 58px;
+      line-height: .98;
+      letter-spacing: -.038em;
+      font-weight: 520;
+    }
+
+    .deck {
+      margin: 14px 0 0;
+      max-width: 1280px;
+      color: #b8bab4;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #c8cac4;
+      font-size: 16px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 12px 17px;
+      background: rgba(20, 24, 23, .76);
+    }
+
+    .status i {
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 0 4px rgba(61, 122, 101, .12);
+    }
+
+    .grid {
+      height: 1056px;
+      display: grid;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .grid.eight { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+    .grid.six { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+    .grid.nine { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 7px;
+      border: 1px solid rgba(242, 238, 231, .14);
+      background-color: #222826;
+      background-repeat: no-repeat;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .20);
+      isolation: isolate;
+    }
+
+    .frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(12,15,14,.02) 34%, rgba(10,12,12,.30) 58%, rgba(9,11,11,.92) 100%),
+        linear-gradient(90deg, rgba(10,12,12,.24), transparent 52%);
+      pointer-events: none;
+    }
+
+    .frame::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(166,143,98,.46), transparent);
+      opacity: .72;
+    }
+
+    .frame .number {
+      position: absolute;
+      z-index: 5;
+      top: 18px;
+      left: 18px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(15, 19, 18, .82);
+      border: 1px solid rgba(242,238,231,.26);
+      font-size: 15px;
+      letter-spacing: .06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .motion {
+      position: absolute;
+      z-index: 5;
+      top: 20px;
+      right: 18px;
+      max-width: calc(100% - 90px);
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(15, 19, 18, .78);
+      border: 1px solid rgba(242,238,231,.18);
+      color: #d9dad5;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .motion b { color: #b6cabe; font-weight: 600; }
+
+    .caption {
+      position: absolute;
+      z-index: 5;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .beat {
+      color: #bfc1bb;
+      font-size: 14px;
+      line-height: 1;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .caption h2 {
+      margin: 0;
+      max-width: 96%;
+      font-size: 31px;
+      line-height: 1.02;
+      letter-spacing: -.024em;
+      font-weight: 520;
+    }
+
+    .caption p {
+      margin: 8px 0 0;
+      max-width: 96%;
+      color: #c3c5bf;
+      font-size: 16px;
+      line-height: 1.28;
+    }
+
+    .frame.six-frame .caption h2 { font-size: 36px; }
+    .frame.six-frame .caption p { font-size: 18px; }
+    .frame.nine-frame .caption { min-height: 84px; bottom: 14px; }
+    .frame.nine-frame .beat { font-size: 12px; margin-bottom: 7px; }
+    .frame.nine-frame .caption h2 { font-size: 25px; }
+    .frame.nine-frame .caption p { font-size: 13px; margin-top: 6px; }
+    .frame.nine-frame .motion { font-size: 11px; padding: 8px 10px; }
+    .frame.nine-frame .number { width: 36px; height: 36px; font-size: 13px; }
+
+    .proofs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .proofs span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border: 1px solid rgba(242,238,231,.20);
+      background: rgba(16,19,18,.48);
+      border-radius: 999px;
+      color: #d2d4ce;
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: .04em;
+    }
+
+    .proofs span::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .mark-stage {
+      position: absolute;
+      z-index: 3;
+      inset: 20% 36% 42%;
+      display: grid;
+      place-items: center;
+      border-radius: 3px;
+      background:
+        radial-gradient(circle, rgba(242,238,231,.24), rgba(32,36,35,.92) 56%, rgba(20,23,22,.96));
+      border: 1px solid rgba(242,238,231,.18);
+      box-shadow:
+        0 0 44px rgba(242,238,231,.16),
+        inset 0 0 32px rgba(242,238,231,.08);
+      overflow: hidden;
+    }
+
+    .mark-stage img {
+      height: 62%;
+      width: 34%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(242,238,231,.18));
+    }
+
+    .source-placeholder {
+      position: absolute;
+      z-index: 3;
+      inset: 14% 28% 34%;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 14px;
+      border: 1px solid rgba(242,238,231,.38);
+      background: rgba(19,23,22,.86);
+      color: var(--light);
+      text-align: center;
+    }
+
+    .source-placeholder strong {
+      font-size: 18px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      font-weight: 560;
+    }
+
+    .source-placeholder span {
+      max-width: 260px;
+      color: #afb1ab;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cta-row span {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: #f1eee8;
+      border: 1px solid rgba(242,238,231,.28);
+      background: rgba(17,20,19,.66);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+
+    .cta-row span:first-child {
+      background: #e8e3da;
+      color: #1a1d1c;
+      border-color: #e8e3da;
+    }
+
+    .legend {
+      position: absolute;
+      z-index: 4;
+      right: 80px;
+      bottom: 46px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      color: #9fa29c;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Master map */
+    .master-layout {
+      height: 1056px;
+      display: grid;
+      grid-template-columns: 1.82fr .72fr;
+      gap: 28px;
+    }
+
+    .route-map {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      position: relative;
+      padding: 46px 18px 70px;
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      background: rgba(20,24,23,.58);
+      overflow: hidden;
+    }
+
+    .route-map::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 48%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(166,143,98,.18), rgba(242,238,231,.42), rgba(61,122,101,.46));
+    }
+
+    .route-node {
+      min-width: 0;
+      align-self: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .route-node:nth-child(even) { transform: translateY(118px); }
+    .route-node:nth-child(odd) { transform: translateY(-96px); }
+
+    .route-thumb {
+      height: 250px;
+      border-radius: 6px;
+      border: 1px solid rgba(242,238,231,.18);
+      background-repeat: no-repeat;
+      box-shadow: 0 20px 30px rgba(0,0,0,.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .route-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(9,11,10,.82));
+    }
+
+    .route-index {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      color: #aeb0aa;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .route-index::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a68f62;
+    }
+
+    .route-node h3 {
+      margin: 7px 0 0;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      font-weight: 540;
+    }
+
+    .route-node p {
+      margin: 8px 0 0;
+      color: #aeb0aa;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .map-note {
+      position: absolute;
+      z-index: 4;
+      left: 38px;
+      bottom: 28px;
+      display: flex;
+      gap: 22px;
+      color: #9fa19b;
+      font-size: 13px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .side-spec {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 18px;
+    }
+
+    .spec-card {
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      background: rgba(24,28,27,.72);
+      padding: 26px;
+    }
+
+    .spec-card h2 {
+      margin: 0 0 18px;
+      color: #dfe0db;
+      font-size: 18px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 560;
+    }
+
+    .grammar-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .grammar {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 12px;
+      align-items: center;
+      color: #bfc1bb;
+      font-size: 15px;
+    }
+
+    .grammar b {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 28px;
+      border: 1px solid rgba(242,238,231,.20);
+      border-radius: 999px;
+      color: #e6e3dc;
+      font-size: 12px;
+      font-weight: 520;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .swatch {
+      height: 76px;
+      border-radius: 4px;
+      border: 1px solid rgba(242,238,231,.14);
+      display: flex;
+      align-items: flex-end;
+      padding: 7px;
+      font-size: 10px;
+      letter-spacing: .05em;
+      color: rgba(255,255,255,.82);
+    }
+
+    .green-rule {
+      display: grid;
+      grid-template-columns: 14px 1fr;
+      gap: 14px;
+      align-items: start;
+      color: #c6c8c2;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .green-rule i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 7px;
+      background: var(--signal);
+      box-shadow: 0 0 0 5px rgba(61,122,101,.10);
+    }
+
+    .constitution {
+      display: grid;
+      gap: 12px;
+      color: #b5b7b1;
+      font-size: 15px;
+      line-height: 1.32;
+    }
+
+    .constitution p { margin: 0; }
+    .constitution strong { color: #ece8e0; font-weight: 550; }
+
+    /* Mobile strip */
+    .mobile-layout {
+      height: 1056px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 26px;
+      align-items: center;
+      padding: 20px 0 30px;
+    }
+
+    .phone-wrap { min-width: 0; }
+
+    .phone {
+      height: 820px;
+      border-radius: 48px;
+      padding: 12px;
+      background: #080a0a;
+      border: 1px solid rgba(242,238,231,.20);
+      box-shadow: 0 26px 48px rgba(0,0,0,.28);
+    }
+
+    .phone-screen {
+      height: 100%;
+      border-radius: 38px;
+      overflow: hidden;
+      position: relative;
+      background: #282d2b;
+      background-repeat: no-repeat;
+    }
+
+    .phone-screen::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 46%;
+      background: linear-gradient(180deg, rgba(11,13,13,.10), rgba(11,13,13,.06) 60%, rgba(11,13,13,.78));
+    }
+
+    .phone-screen::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56%;
+      background: linear-gradient(180deg, rgba(13,16,15,.16), rgba(13,16,15,.94) 34%);
+    }
+
+    .phone-nav {
+      position: absolute;
+      z-index: 5;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(242,238,231,.22);
+      background: rgba(22,26,25,.76);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .phone-nav i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+    }
+
+    .phone-nav img {
+      display: block;
+      width: 18px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .phone-copy {
+      position: absolute;
+      z-index: 5;
+      left: 24px;
+      right: 24px;
+      bottom: 32px;
+    }
+
+    .phone-copy .eyebrow {
+      color: #c1c3bd;
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .phone-copy h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.02;
+      letter-spacing: -.035em;
+      font-weight: 530;
+    }
+
+    .phone-copy p {
+      margin: 11px 0 0;
+      color: #bfc1bb;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .phone-cta {
+      margin-top: 18px;
+      min-height: 41px;
+      padding: 0 15px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      background: var(--bone);
+      color: #171a19;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .phone-label {
+      margin-top: 16px;
+      text-align: center;
+      color: #d7d8d3;
+      font-size: 16px;
+      font-weight: 520;
+    }
+
+    .phone-rule {
+      margin-top: 7px;
+      text-align: center;
+      color: #999c96;
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: .04em;
+    }
+
+    .mobile-note {
+      position: absolute;
+      right: 80px;
+      bottom: 46px;
+      color: #a7aaa3;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* Footer board */
+    .footer-layout {
+      height: 1056px;
+      display: grid;
+      grid-template-rows: 300px 1fr;
+      gap: 24px;
+    }
+
+    .footer-arrival {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+      background-image: url("contact-utility-plate-v2.png");
+      background-size: 300% 200%;
+      background-position: 0 0;
+    }
+
+    .footer-arrival::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,17,16,.06), rgba(14,17,16,.78));
+    }
+
+    .footer-arrival-copy {
+      position: absolute;
+      z-index: 2;
+      left: 34px;
+      bottom: 30px;
+    }
+
+    .footer-arrival-copy strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -.03em;
+      font-weight: 520;
+    }
+
+    .footer-arrival-copy span {
+      display: block;
+      margin-top: 8px;
+      color: #b5b7b1;
+      font-size: 17px;
+    }
+
+    .footer-surface {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 42px;
+      padding: 44px 48px 34px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 12% 22%, rgba(166,143,98,.10), transparent 30%),
+        linear-gradient(135deg, #242a29, #171b1a 56%, #111514);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-brand img {
+      width: 54px;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 24px;
+    }
+
+    .footer-brand h2 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.06;
+      font-weight: 520;
+      letter-spacing: -.025em;
+    }
+
+    .footer-brand p {
+      margin: 14px 0 0;
+      color: #b5b7b1;
+      font-size: 15px;
+      line-height: 1.42;
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 28px;
+    }
+
+    .footer-column h3 {
+      margin: 0 0 18px;
+      color: #b8bab4;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 560;
+    }
+
+    .footer-link {
+      display: block;
+      margin: 0 0 13px;
+      color: #ece8e0;
+      font-size: 16px;
+      line-height: 1.22;
+    }
+
+    .footer-link small {
+      display: block;
+      margin-top: 5px;
+      color: #979a94;
+      font-size: 11px;
+      line-height: 1.25;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .footer-link .live {
+      color: #a8beb1;
+    }
+
+    .footer-bottom {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(242,238,231,.14);
+      display: flex;
+      justify-content: space-between;
+      color: #8f928d;
+      font-size: 12px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+  const IMG = {
+    home: "home-plate-v2.png",
+    employers: "employers-plate-v2.png",
+    candidates: "candidates-jobs-plate-v2.png",
+    process: "about-process-plate-v2.png",
+    contact: "contact-utility-plate-v2.png",
+    mobile: "mobile-native-plate-v2.png",
+  };
+  const LOGO = "../../../../ss-logo-3d/logo.svg";
+  const INTRO = "../../../preloader-storyboard/04-match-found.png";
+
+  const boards = {
+    home: {
+      kicker: "Route storyboard 01 / Home",
+      title: "The system moves.",
+      deck: "Home remains one connected working-world journey. Scroll controls time; the visible stage travels laterally and in depth.",
+      plate: "home",
+      cols: 3,
+      frames: [
+        { number:"00", beat:"Locked intro", title:"Match found.", body:"Approved search resolve docks once and becomes the persistent navigation.", motion:"Resolve → dock", image:INTRO },
+        { beat:"Arrival", title:"The right person changes the whole system.", body:"Human value enters before machinery, markets, or process.", motion:"Hold → threshold push", plateIndex:0, plateCols:4 },
+        { beat:"Two routes", title:"One system. Two high-stakes decisions.", body:"Employer need and candidate capability share one axis.", motion:"Lateral room slide", plateIndex:1, plateCols:4 },
+        { beat:"Process", title:"Understand. Search. Shortlist. Place.", body:"Evidence becomes one continuous inspection line.", motion:"Low inspection track", plateIndex:2, plateCols:4, proofs:["Role","Evidence","Decision"] },
+        { beat:"Markets", title:"Built for work across industries.", body:"Industrial credibility connects engineering, logistics, finance, leadership, and support.", motion:"Push through rooms", plateIndex:3, plateCols:4 },
+        { beat:"Direct involvement", title:"Accountability stays close to the search.", body:"A quieter documentary beat makes the relationship visible.", motion:"Documentary move", plateIndex:4, plateCols:4 },
+        { beat:"Placement", title:"The right person restores motion.", body:"The operating world responds; the person remains human-scale.", motion:"Evidence push → settle", plateIndex:5, plateCols:4 },
+        { beat:"Mark built", title:"The outcome becomes the mark.", body:"Protected SS insignia becomes an architectural object.", motion:"Half-orbit → level", mark:true, plateIndex:6, plateCols:4 },
+        { beat:"Next move", title:"The system opens two clear routes.", body:"Concealed reflected light activates only after resolution.", motion:"Pull-out → hold", mark:true, plateIndex:7, plateCols:4, ctas:["Find Work","Find Talent"] },
+      ]
+    },
+    employers: {
+      kicker: "Route storyboard 02 / Employers",
+      title: "Pressure becomes restored capacity.",
+      deck: "The employer keeps building the business while the search protects time, reduces uncertainty, and proves who should enter it.",
+      plate: "employers",
+      cols: 4,
+      frames: [
+        { beat:"Operating context", title:"Build the business.", body:"We’ll find the people it depends on.", motion:"Lateral establish" },
+        { beat:"Consequence", title:"A vacancy rarely stays contained.", body:"The camera widens to show effects across capacity, schedule, quality, and decisions.", motion:"Context pull-out" },
+        { beat:"Define", title:"Start with the work.", body:"Environment, must-haves, compensation, timing, and fit become explicit.", motion:"Evidence push-in", proofs:["Work","Timing","Fit"] },
+        { beat:"Search model", title:"Use the search the role requires.", body:"Permanent, contract, retained, embedded/RPO, and leadership become adjacent active bays.", motion:"Service-bay slide" },
+        { beat:"Search + evidence", title:"Direct search. Qualified evidence.", body:"The market resolves into a focused shortlist—not a resume wall.", motion:"Inspection track" },
+        { beat:"Process control", title:"Six steps. One accountable process.", body:"Deep dive through 2, 4, and 8-week retention follow-up.", motion:"Track + two lingers" },
+        { beat:"Restored capacity", title:"The right person returns capacity.", body:"Operating rhythm resumes without a triumphal staffing montage.", motion:"Forward push → wide hold" },
+        { beat:"Intake", title:"Start with the role that changes the outcome.", body:"Calendly and email remain real, quiet, functional routes.", motion:"Stable intake hold", mark:true, plate:"home", plateIndex:7, plateCols:4, ctas:["Start a Search","Email Sarah"] },
+      ]
+    },
+    candidates: {
+      kicker: "Route storyboard 03 / Candidates + Jobs + Job detail",
+      title: "Capability becomes a credible path.",
+      deck: "Candidates remain active participants. Jobs remain current instruments. The experience narrows by relevance—not by scanning or ranking a person.",
+      plate: "candidates",
+      cols: 4,
+      frames: [
+        { beat:"Person first", title:"Your capability comes first.", body:"A real professional appears before filters, cards, or job inventory.", motion:"Human-scale push-in", plateIndex:0, plateCols:3 },
+        { beat:"Pathways", title:"Work that respects what you bring.", body:"Skilled, technical, construction, logistics, finance, and support paths open laterally.", motion:"Lateral pathways", plateIndex:1, plateCols:3 },
+        { beat:"Fit", title:"Relevant paths. Clear reasons.", body:"Irrelevant rooms recede while credible options align in view.", motion:"Pull-out → selective push", plateIndex:2, plateCols:3 },
+        { beat:"Human guide", title:"Direct context. Your decision.", body:"Approved real Sarah media replaces this source aperture.", motion:"Documentary move", plate:"process", plateIndex:4, plateCols:3, source:true },
+        { beat:"Jobs threshold", title:"The live board takes over.", body:"Cinematic motion ends before search and filters begin.", motion:"Short threshold push", plateIndex:2, plateCols:3 },
+        { beat:"Live roles", title:"Search current opportunities.", body:"Motion belongs to filters, focus, and result state.", motion:"Settle → state only", plateIndex:3, plateCols:3, proofs:["Location","Type","Source"] },
+        { beat:"Job detail", title:"Verified facts stay visible.", body:"Selected facts expand without stale local job copy.", motion:"Evidence push-in", plateIndex:4, plateCols:3 },
+        { beat:"Loxo handoff", title:"Continue deliberately. Return intact.", body:"Authoritative destination opens; board state remains preserved.", motion:"Threshold handoff", plateIndex:5, plateCols:3, ctas:["Continue to Loxo","Back to Results"] },
+      ]
+    },
+    process: {
+      kicker: "Route storyboard 04 / Process + Services + About Sarah",
+      title: "One evidence line. Direct accountability.",
+      deck: "Services behave as working bays; the full process behaves as one continuous handoff. Sarah’s presence uses approved real media only.",
+      plate: "process",
+      cols: 3,
+      frames: [
+        { beat:"Deep dive", title:"Understand the role and the work.", body:"Role, operation, person, and constraint meet on one surface.", motion:"Evidence push-in" },
+        { beat:"Active search", title:"Search beyond database noise.", body:"Targeted market rooms return evidence to one accountable rail.", motion:"Low inspection track" },
+        { beat:"Qualified shortlist", title:"Evidence, not volume.", body:"Three or four credible profiles align with explicit rationale.", motion:"Track → deliberate linger" },
+        { beat:"Interview to follow-up", title:"Control the whole handoff.", body:"Interview, offer, onboarding, then 2, 4, and 8-week follow-up stay connected.", motion:"Lateral handoff → settle", proofs:["Interview","Offer","Retention"] },
+        { beat:"About Sarah", title:"Direct involvement. Clear accountability.", body:"Production must use approved real Sarah photography or footage—never a synthetic founder likeness.", motion:"Documentary lateral move", source:true },
+        { beat:"Partnership + range", title:"Broader capacity. Accountability remains.", body:"Industrial roots connect construction, logistics, leadership, finance, and professional work.", motion:"Small context pull-out", source:true, ctas:["Book a Call","LinkedIn"] },
+      ]
+    },
+    contact: {
+      kicker: "Route storyboard 05 / Contact + Book + Utility",
+      title: "Useful first. Cinematic only where it helps.",
+      deck: "Contact resolves into real paths, then motion stops. Booking, privacy, accessibility, and recovery states remain readable and dependable.",
+      plate: "contact",
+      cols: 3,
+      frames: [
+        { beat:"Route choice", title:"Choose the route that fits.", body:"Hire, work, another question, and professional connection sit on one short lateral rail.", motion:"Short lateral choice", proofs:["Hire","Work","Other","LinkedIn"] },
+        { beat:"Book a call", title:"Book a focused conversation.", body:"The calendar becomes the functional centre; camera movement stops.", motion:"Settle completely", ctas:["Book a Call"] },
+        { beat:"Direct contact", title:"Email remains a real alternative.", body:"No fake contact details, dead form, or animation blocking the action.", motion:"Static", ctas:["Email Sarah"] },
+        { beat:"Confirmation", title:"One clear next step.", body:"A small signal completes. The protected mark reflects the resolved connection.", motion:"State light only", mark:true },
+        { beat:"Privacy + accessibility", title:"Readable by design.", body:"High-contrast long-form content uses normal document flow and persistent navigation.", motion:"No camera move" },
+        { beat:"404 / no role", title:"No dead end.", body:"Return to Jobs, Home, or Contact through immediate recovery exits.", motion:"Ambient drift only", ctas:["View Jobs","Go Home","Contact"] },
+      ]
+    }
+  };
+
+  function platePosition(index, cols) {
+    const col = index % cols;
+    const row = Math.floor(index / cols);
+    const x = cols === 4 ? [0, 33.333, 66.667, 100][col] : [0, 50, 100][col];
+    const y = row === 0 ? 0 : 100;
+    return `${x}% ${y}%`;
+  }
+
+  function frameHTML(frame, index, board) {
+    const proofs = frame.proofs ? `<div class="proofs">${frame.proofs.map(x => `<span>${x}</span>`).join("")}</div>` : "";
+    const ctas = frame.ctas ? `<div class="cta-row">${frame.ctas.map(x => `<span>${x}</span>`).join("")}</div>` : "";
+    const mark = frame.mark ? `<div class="mark-stage"><img src="${LOGO}" alt="" /></div>` : "";
+    const source = frame.source ? `<div class="source-placeholder"><strong>Approved source required</strong><span>Real Sarah photography or documentary footage replaces this aperture.</span></div>` : "";
+    const plateKey = frame.plate || board.plate;
+    const plateCols = frame.plateCols || board.plateCols || board.cols;
+    const plateIndex = frame.plateIndex ?? index;
+    const imageUrl = frame.image || IMG[plateKey];
+    const imageSize = frame.image ? "cover" : `${plateCols * 100}% 200%`;
+    const imagePosition = frame.image ? "center" : platePosition(plateIndex, plateCols);
+    const frameClass = board.frames.length === 9 ? "nine-frame" : board.frames.length === 6 ? "six-frame" : "";
+    return `
+      <article class="frame ${frameClass}"
+        style="background-image:url('${imageUrl}');background-size:${imageSize};background-position:${imagePosition}">
+        <div class="number">${frame.number || String(board.frames.length === 9 ? index : index + 1).padStart(2, "0")}</div>
+        <div class="motion"><b>→</b> ${frame.motion}</div>
+        ${mark}${source}
+        <div class="caption">
+          <div class="beat">${frame.beat}</div>
+          <h2>${frame.title}</h2>
+          <p>${frame.body}</p>
+          ${proofs}${ctas}
+        </div>
+      </article>`;
+  }
+
+  function boardHTML(key) {
+    const b = boards[key];
+    const countClass = b.frames.length === 9 ? "nine" : b.frames.length === 8 ? "eight" : "six";
+    return `
+      <main class="board">
+        <header class="header">
+          <div>
+            <div class="kicker">${b.kicker}</div>
+            <h1>${b.title}</h1>
+            <p class="deck">${b.deck}</p>
+          </div>
+          <div class="status"><i></i> Storyboard proposal / not final media</div>
+        </header>
+        <section class="grid ${countClass}">
+          ${b.frames.map((f,i) => frameHTML(f,i,b)).join("")}
+        </section>
+        <div class="legend">Scroll drives time <span>•</span> Stage moves in space <span>•</span> Green = signal only</div>
+      </main>`;
+  }
+
+  const routeNodes = [
+    {n:"01", name:"Home", desc:"Master journey", img:"home", pos:"0% 0%", size:"400% 200%"},
+    {n:"02", name:"Employers", desc:"Pressure → capacity", img:"employers", pos:"0% 0%", size:"400% 200%"},
+    {n:"03", name:"Candidates", desc:"Capability → path", img:"candidates", pos:"0% 0%", size:"300% 200%"},
+    {n:"04", name:"Jobs", desc:"Current instrument", img:"candidates", pos:"0% 100%", size:"300% 200%"},
+    {n:"05", name:"Job detail", desc:"Selected aperture", img:"candidates", pos:"50% 100%", size:"300% 200%"},
+    {n:"06", name:"About + Process", desc:"Direct accountability", img:"process", pos:"50% 100%", size:"300% 200%"},
+    {n:"07", name:"Contact + Book", desc:"Resolved routes", img:"contact", pos:"0% 0%", size:"300% 200%"},
+    {n:"08", name:"Footer + Utility", desc:"Shared routes, readable recovery", img:"contact", pos:"100% 100%", size:"300% 200%"},
+  ];
+
+  function masterHTML() {
+    return `
+      <main class="board">
+        <header class="header">
+          <div>
+            <div class="kicker">Master system overview / Full site</div>
+            <h1>One working world. Different camera paths.</h1>
+            <p class="deck">Approved page architecture, rebuilt as spatial route families. The site never becomes a vertical beige-and-green section stack.</p>
+          </div>
+          <div class="status"><i></i> Art-direction proposal</div>
+        </header>
+        <div class="master-layout">
+          <section class="route-map">
+            ${routeNodes.map(r => `
+              <article class="route-node">
+                <div class="route-thumb" style="background-image:url('${IMG[r.img]}');background-size:${r.size};background-position:${r.pos}"></div>
+                <div class="route-index">${r.n}</div>
+                <h3>${r.name}</h3>
+                <p>${r.desc}</p>
+              </article>`).join("")}
+            <div class="map-note">
+              <span>Thresholds connect routes</span>
+              <span>Utility releases to normal document flow</span>
+              <span>Footer exposes real routes and unresolved destinations</span>
+            </div>
+          </section>
+          <aside class="side-spec">
+            <section class="spec-card">
+              <h2>Camera grammar</h2>
+              <div class="grammar-list">
+                <div class="grammar"><b>T1</b><span>Threshold push</span></div>
+                <div class="grammar"><b>T2</b><span>Lateral room slide</span></div>
+                <div class="grammar"><b>T3</b><span>Inspection track</span></div>
+                <div class="grammar"><b>T4</b><span>Evidence push-in</span></div>
+                <div class="grammar"><b>T5</b><span>Context pull-out</span></div>
+                <div class="grammar"><b>T8</b><span>Occlusion handoff</span></div>
+                <div class="grammar"><b>T9</b><span>Protected mark aperture</span></div>
+              </div>
+            </section>
+            <section class="spec-card">
+              <h2>Material sequence</h2>
+              <div class="swatches">
+                <div class="swatch" style="background:#151918">Deep</div>
+                <div class="swatch" style="background:#292f2f">Graphite</div>
+                <div class="swatch" style="background:#777974">Mineral</div>
+                <div class="swatch" style="background:#8a8175">Taupe</div>
+                <div class="swatch" style="background:#ece7de;color:#282b2a">Bone</div>
+                <div class="swatch" style="background:#a68f62">Metal</div>
+                <div class="swatch" style="background:#f2eee7;color:#282b2a">Light</div>
+                <div class="swatch" style="background:#3d7a65">Signal</div>
+              </div>
+              <div class="green-rule" style="margin-top:18px"><i></i><span><strong>Green whispers.</strong> One live point, focus edge, or reflected line. Never room, button field, or atmosphere.</span></div>
+            </section>
+            <section class="spec-card constitution">
+              <h2>Design constitution</h2>
+              <p><strong>Spatial, not stacked.</strong> Scroll controls progression; the viewport slides, enters, tracks, pushes, and settles.</p>
+              <p><strong>Human value is subject.</strong> Rooms and machinery prove consequence.</p>
+              <p><strong>Functional routes release motion.</strong> Jobs, booking, contact, privacy, accessibility, and 404 remain usable first.</p>
+              <p><strong>No synthetic Sarah.</strong> Approved real source only.</p>
+              <p><strong>No altered mark.</strong> Protected SVG only; concealed reflected light at resolved endings.</p>
+            </section>
+          </aside>
+        </div>
+      </main>`;
+  }
+
+  const phoneData = [
+    {label:"Home", pos:"0% 50%", eyebrow:"Working world", title:"The right person changes the whole system.", body:"One human-scale arrival. One destination.", cta:"Choose a path"},
+    {label:"Employers", pos:"25% 50%", eyebrow:"For employers", title:"Build the business.", body:"We’ll find the people it depends on.", cta:"Start a Search"},
+    {label:"Candidates", pos:"50% 50%", eyebrow:"For candidates", title:"Your capability comes first.", body:"Relevant paths, explained clearly.", cta:"Find Work"},
+    {label:"Jobs", pos:"75% 50%", eyebrow:"Live roles", title:"Search current opportunities.", body:"Functional state replaces cinematic motion.", cta:"View Open Roles"},
+    {label:"Book", pos:"100% 50%", eyebrow:"Book a call", title:"A focused conversation.", body:"The camera settles before interaction.", cta:"Open Calendar"},
+  ];
+
+  function mobileHTML() {
+    return `
+      <main class="board">
+        <header class="header">
+          <div>
+            <div class="kicker">Native portrait concept strip / Mobile</div>
+            <h1>Same story. Native portrait compositions.</h1>
+            <p class="deck">Five concept stills are composed for 9:16 from the start. Production motion, identity continuity, and seams remain unrendered and unproven.</p>
+          </div>
+          <div class="status"><i></i> Native 9:16 concept stills</div>
+        </header>
+        <section class="mobile-layout">
+          ${phoneData.map((p, i) => `
+            <article class="phone-wrap">
+              <div class="phone">
+                <div class="phone-screen" style="background-image:url('${IMG.mobile}');background-size:500% auto;background-position:${p.pos}">
+                  <div class="phone-nav"><img src="${LOGO}" alt="" /><i></i><span>Menu</span></div>
+                  <div class="phone-copy">
+                    <div class="eyebrow">${p.eyebrow}</div>
+                    <h2>${p.title}</h2>
+                    <p>${p.body}</p>
+                    <div class="phone-cta">${p.cta}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-label">${String(i+1).padStart(2,"0")} / ${p.label}</div>
+              <div class="phone-rule">${i === 3 || i === 4 ? "Functional vertical flow" : "8–16vw lateral shift · 1.00–1.08 push"}</div>
+            </article>`).join("")}
+        </section>
+        <div class="mobile-note">Native portrait concept stills — production camera chain and performance remain approval gates</div>
+      </main>`;
+  }
+
+  function footerHTML() {
+    return `
+      <main class="board">
+        <header class="header">
+          <div>
+            <div class="kicker">Shared system / Footer</div>
+            <h1>Every route stays visible at the end.</h1>
+            <p class="deck">Graphite reading surface, protected mark, real route hierarchy, and unresolved destinations labeled before implementation—not hidden behind placeholder links.</p>
+          </div>
+          <div class="status"><i></i> Footer structure proposal</div>
+        </header>
+        <section class="footer-layout">
+          <div class="footer-arrival">
+            <div class="footer-arrival-copy">
+              <strong>Motion releases before the footer.</strong>
+              <span>No restart, logo spectacle, or animated link field.</span>
+            </div>
+          </div>
+          <footer class="footer-surface">
+            <div class="footer-brand">
+              <img src="${LOGO}" alt="" />
+              <h2>Staffing Solutions<br />by Sarah</h2>
+              <p>Ontario-first, Canada-wide.</p>
+              <p>The right person changes the whole system.</p>
+            </div>
+            <div class="footer-columns">
+              <div class="footer-column">
+                <h3>Employers</h3>
+                <span class="footer-link">For Employers<small class="live">Route in approved map</small></span>
+                <span class="footer-link">Start a Search<small>Destination to confirm</small></span>
+                <span class="footer-link">Book a Call<small>Calendly URL to confirm</small></span>
+              </div>
+              <div class="footer-column">
+                <h3>Candidates</h3>
+                <span class="footer-link">For Candidates<small class="live">Route in approved map</small></span>
+                <span class="footer-link">Jobs<small class="live">Live source: Loxo</small></span>
+                <span class="footer-link">Contact Sarah<small>Destination to confirm</small></span>
+              </div>
+              <div class="footer-column">
+                <h3>Company</h3>
+                <span class="footer-link">About Sarah<small class="live">Route in approved map</small></span>
+                <span class="footer-link">Process<small>Lives inside route system</small></span>
+                <span class="footer-link">Markets<small>Public claims to confirm</small></span>
+              </div>
+              <div class="footer-column">
+                <h3>Connect</h3>
+                <span class="footer-link">Email Sarah<small>Email destination to confirm</small></span>
+                <span class="footer-link">LinkedIn<small>Profile URL to confirm</small></span>
+                <span class="footer-link">Professional connection<small>Routes to LinkedIn</small></span>
+              </div>
+              <div class="footer-column">
+                <h3>Legal</h3>
+                <span class="footer-link">Privacy<small>Copy + URL to confirm</small></span>
+                <span class="footer-link">Accessibility<small>Copy + URL to confirm</small></span>
+                <span class="footer-link">404 / No role<small class="live">Recovery state mapped</small></span>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <span>Legal business name + copyright year to confirm</span>
+              <span>Protected SVG / no altered mark</span>
+            </div>
+          </footer>
+        </section>
+      </main>`;
+  }
+
+  const key = new URLSearchParams(location.search).get("board") || "master";
+  document.getElementById("app").innerHTML =
+    key === "master" ? masterHTML() :
+    key === "mobile" ? mobileHTML() :
+    key === "footer" ? footerHTML() :
+    boardHTML(key);
+</script>
+</body>
+</html>

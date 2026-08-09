@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staffing Solutions by Sarah Fell — Executive Light Mockup</title>
+  <!-- Premium Fontshare Fonts: Cabinet Grotesk (Display) and Satoshi (Body) -->
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ----------------------------------------------------
+       OG MOODBOARD TOKENS LOCKED (Light Mode)
+       ---------------------------------------------------- */
+    :root {
+      --sf-deep: #151918;
+      --sf-graphite: #292F2F;
+      --sf-mineral: #777974;
+      --sf-taupe: #8A8175;
+      --sf-bone: #ECE7DE;
+      --sf-metal: #A68F62;
+      --sf-sage: #3D554B;          /* Dark Sage (#3D554B) - Locked Logo & Subtle Air */
+      --sf-signal-green: #3D7A65;  /* Signal Green - Strictly 1 live point */
+      
+      --sf-logo-green: #3D554B;    /* Locked in Dark Sage for logo as requested */
+      
+      --sf-canvas: #F2EEE7;        /* Warm Bone/Light canvas from OG Moodboard */
+      --sf-canvas-raised: #FFFFFF; /* Pure white surface */
+      --sf-text: #151918;          /* Deep field text */
+      --sf-text-muted: #777974;    /* Mineral grey subtext */
+      
+      --sf-glass-bg: rgba(255, 255, 255, 0.75);
+      --sf-glass-border: rgba(41, 47, 47, 0.1);
+      
+      --font-sans: 'Satoshi', sans-serif;
+      --font-display: 'Cabinet Grotesk', sans-serif;
+      
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      
+      --transition-base: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Reset & Base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--sf-canvas);
+      color: var(--sf-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--sf-text);
+    }
+
+    /* ----------------------------------------------------
+       LAYOUT: SHELL / WRAPPER & SIDEBAR CONTROLS
+       ---------------------------------------------------- */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation Switcher */
+    .sidebar {
+      background-color: #E6E1D8;
+      border-right: 1px solid var(--sf-glass-border);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 100;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--sf-logo-green); /* Dark Sage Logo Color */
+      border-bottom: 1px solid var(--sf-glass-border);
+      padding-bottom: 1rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-item button {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--sf-text-muted);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .nav-item button:hover {
+      color: var(--sf-text);
+      background-color: rgba(30, 36, 36, 0.04);
+    }
+
+    .nav-item.active button {
+      background-color: var(--sf-canvas-raised);
+      color: var(--sf-text);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Global Spec Panel */
+    .spec-panel {
+      margin-top: auto;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid var(--sf-glass-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .spec-panel h4 {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sf-text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sf-text);
+      cursor: pointer;
+    }
+
+    .toggle-container input {
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--sf-text);
+    }
+
+    /* Main Viewport */
+    .main-viewport {
+      padding: 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Page switch display */
+    .mock-page {
+      display: none;
+    }
+
+    .mock-page.active {
+      display: block;
+    }
+
+    /* ----------------------------------------------------
+       COMPONENTS: ANIMATION SPECS (TOGGLEABLE)
+       ---------------------------------------------------- */
+    .anim-spec {
+      display: none;
+      background: rgba(30, 36, 36, 0.03);
+      border-left: 2px solid var(--sf-text-muted);
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--sf-text-muted);
+      font-family: monospace;
+      line-height: 1.5;
+    }
+
+    /* Toggle outlines */
+    .show-specs [data-spec] {
+      outline: 1px solid var(--sf-text-muted);
+      outline-offset: 4px;
+      position: relative;
+    }
+
+    .show-specs .anim-spec {
+      display: block;
+    }
+
+    /* ----------------------------------------------------
+       NAVIGATION HEADER
+       ---------------------------------------------------- */
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+      border: 1px solid var(--sf-glass-border);
+      background-color: var(--sf-glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 0 2rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 4rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .site-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--sf-logo-green); /* Dark Sage (#3D554B) Logo */
+      letter-spacing: -0.02em;
+    }
+
+    .site-nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .site-nav-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--sf-text-muted);
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    .site-nav-link:hover {
+      color: var(--sf-text);
+    }
+
+    /* B2B Solid Typography Buttons */
+    .btn-primary {
+      background-color: var(--sf-text);
+      color: var(--sf-canvas);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sf-text-muted);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--sf-text);
+      border: 1px solid var(--sf-glass-border);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(30, 36, 36, 0.03);
+      border-color: var(--sf-text-muted);
+    }
+
+    /* ----------------------------------------------------
+       TYPOGRAPHY AND SECTIONS
+       ---------------------------------------------------- */
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--sf-text-muted);
+      margin-bottom: 0.75rem;
+      display: inline-block;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--sf-text);
+      margin-bottom: 1.5rem;
+      line-height: 1.05;
+    }
+
+    .page-subhead {
+      font-size: 1.1rem;
+      color: var(--sf-text-muted);
+      max-width: 65ch;
+      margin-bottom: 2.5rem;
+    }
+
+    /* 1. HOME VIEW */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    /* Map Placeholder - Light Theme */
+    .hero-map-placeholder {
+      background-color: var(--sf-canvas-raised);
+      border-radius: var(--radius-lg);
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--sf-glass-border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    }
+
+    .map-canvas-representation {
+      position: absolute;
+      width: 80%;
+      height: 80%;
+      opacity: 0.05;
+      background-image: radial-gradient(var(--sf-text) 2px, transparent 2px);
+      background-size: 16px 16px;
+      mask-image: radial-gradient(circle, #000 60%, transparent 100%);
+    }
+
+    .map-core-signal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background-color: var(--sf-signal-green);
+      border-radius: 50%;
+      top: 50%;
+      left: 55%;
+      box-shadow: 0 0 0 8px rgba(61, 122, 101, 0.15);
+    }
+
+    /* Bento Grid */
+    .bento-section {
+      margin-bottom: 6rem;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      grid-auto-rows: 220px;
+      gap: 1.5rem;
+    }
+
+    .bento-cell {
+      background-color: var(--sf-canvas-raised);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      border: 1px solid var(--sf-glass-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-base);
+    }
+
+    .bento-cell:nth-child(1) {
+      grid-row: span 2;
+    }
+
+    .bento-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--sf-text);
+    }
+
+    .bento-cell p {
+      color: var(--sf-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 2. ABOUT & PROCESS VIEW */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+    }
+
+    .about-visual {
+      background-color: var(--sf-canvas-raised);
+      border-radius: var(--radius-lg);
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--sf-glass-border);
+    }
+
+    /* Process Flow */
+    .process-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+    }
+
+    .step-number {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--sf-text-muted);
+      border-right: 1px solid var(--sf-glass-border);
+      height: 100%;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .step-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    
+    .step-content p {
+      color: var(--sf-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 3. SERVICES SPECIFIC */
+    .services-intro {
+      max-width: 800px;
+      margin-bottom: 4rem;
+    }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 6rem;
+    }
+
+    .industry-card {
+      background-color: var(--sf-canvas-raised);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      border: 1px solid var(--sf-glass-border);
+      transition: var(--transition-base);
+    }
+
+    .industry-card:hover {
+      border-color: var(--sf-text);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    }
+
+    .industry-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .industry-card p {
+      color: var(--sf-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4. JOBS PORTAL VIEW */
+    .jobs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .search-bar {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--sf-glass-border);
+      background-color: var(--sf-canvas-raised);
+      color: var(--sf-text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .job-row {
+      background-color: var(--sf-canvas-raised);
+      border: 1px solid var(--sf-glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      transition: var(--transition-base);
+    }
+
+    .job-row:hover {
+      border-color: var(--sf-text);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .job-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .job-location {
+      font-size: 0.9rem;
+      color: var(--sf-text-muted);
+    }
+
+    /* 5. BOOK A CALL / HIRE TALENT SPECIFIC */
+    .conversion-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+    }
+
+    .booking-scrim {
+      background-color: var(--sf-canvas-raised);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--sf-glass-border);
+      padding: 3rem;
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .booking-calendar-graphic {
+      width: 100%;
+      max-width: 320px;
+      height: 240px;
+      background-color: var(--sf-canvas);
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+      border: 1px solid var(--sf-glass-border);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sf-text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sf-glass-border);
+      background-color: var(--sf-canvas);
+      color: var(--sf-text);
+      font-family: var(--font-sans);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--sf-text);
+    }
+
+    /* ----------------------------------------------------
+       RESPONSIVE MEDIA QUERIES (Mobile Collapse at 768px)
+       ---------------------------------------------------- */
+    @media (max-width: 768px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--sf-glass-border);
+        padding: 1.5rem;
+        gap: 1rem;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .nav-item button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .spec-panel {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+
+      .main-viewport {
+        padding: 1.5rem;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-map-placeholder {
+        height: 320px;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 1rem;
+      }
+
+      .bento-cell:nth-child(1) {
+        grid-row: span 1;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about-visual {
+        height: 350px;
+      }
+
+      .industry-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .jobs-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .search-bar {
+        max-width: 100%;
+      }
+
+      .job-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.5rem;
+      }
+
+      .conversion-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .booking-scrim {
+        padding: 1.5rem;
+        min-height: auto;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        margin-top: 4rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    
+    <!-- Sidebar Controls -->
+    <aside class="sidebar">
+      <div class="brand-title">Staffing Solutions</div>
+      
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item active" data-page="home"><button onclick="switchPage('home')">Home View</button></li>
+          <li class="nav-item" data-page="about"><button onclick="switchPage('about')">About & Process</button></li>
+          <li class="nav-item" data-page="services"><button onclick="switchPage('services')">Services & Industries</button></li>
+          <li class="nav-item" data-page="jobs"><button onclick="switchPage('jobs')">Jobs Portal</button></li>
+          <li class="nav-item" data-page="booking"><button onclick="switchPage('booking')">Book a Call</button></li>
+        </ul>
+      </nav>
+      
+      <div class="spec-panel">
+        <h4>Aesthetic Audit</h4>
+        <label class="toggle-container">
+          <input type="checkbox" id="specToggle" onchange="toggleSpecs()">
+          <span>Show Animation Specs</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Main Live Screen Mockup -->
+    <main class="main-viewport" id="mockViewport">
+      
+      <!-- Shared Nav Header -->
+      <header class="site-nav" data-spec="nav">
+        <div class="site-logo">Staffing Solutions</div>
+        <nav class="site-nav-links">
+          <a href="#" class="site-nav-link" onclick="switchPage('about')">About</a>
+          <a href="#" class="site-nav-link" onclick="switchPage('services')">Industries</a>
+          <a href="#" class="site-nav-link" onclick="switchPage('jobs')">Jobs</a>
+        </nav>
+        <button class="btn-primary" onclick="switchPage('booking')">Book a Call</button>
+        
+        <div class="anim-spec">
+          [NAVBAR MOTION]<br>
+          - Transition: Slide-down on load (0.8s) with spring physics.<br>
+          - Behavior: Sticky-dock on scroll. Background blends to clean glass (blur: 16px, background: rgba(255,255,255,0.75)). No colored borders or shadows.
+        </div>
+      </header>
+
+      <!-- 1. HOME VIEW -->
+      <section id="page-home" class="mock-page active">
+        <div class="hero-split">
+          <div class="hero-content">
+            <span class="eyebrow" data-spec="eyebrow-home">EXECUTIVE SEARCH & PLACEMENT</span>
+            <h1 class="page-title" data-spec="hero-headline">Building Manufacturing & Industrial Teams</h1>
+            <p class="page-subhead" data-spec="hero-subhead">
+              We connect specialized skilled trades talent with B2B operators who appreciate operational excellence.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="switchPage('booking')">Hire Talent</button>
+              <button class="btn-secondary" onclick="switchPage('jobs')">Find Work</button>
+            </div>
+            
+            <div class="anim-spec">
+              [HERO TEXT TIMELINE]<br>
+              - Eyebrow: Opacity fade-in stagger (+100ms delay).<br>
+              - Headline: Mask-reveal character slide-up. Individual letters rise vertically via transform: translateY (duration: 0.9s, ease: out-spring).<br>
+              - Subhead / CTAs: Staggered slide-up reveal (+300ms delay).
+            </div>
+          </div>
+          
+          <div class="hero-map-placeholder" data-spec="hero-map">
+            <div class="map-canvas-representation"></div>
+            <div class="map-core-signal"></div>
+            <p style="z-index: 10; font-weight: 600; color: var(--sf-text-muted);">Interactive Canada Talent Signal Map</p>
+            
+            <div class="anim-spec">
+              [PRELOADER & INTERACTIVE CANVAS]<br>
+              - Preloader Phase: Simple clean off-white preloader fades out.<br>
+              - Map Behavior: Gray signal dots fade in sequentially across Canada (staggered delay based on coordinates).<br>
+              - Pulse: Ontario signal has a subtle, clean pulse (opacity-based loop, no neon colors).
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-section">
+          <span class="eyebrow">OUR STRENGTHS</span>
+          <h2 style="font-size: 2.2rem; font-family: var(--font-display); font-weight: 700; margin-bottom: 3rem;">Specialized focus, broad impact.</h2>
+          
+          <div class="bento-grid">
+            <div class="bento-cell" data-spec="bento-cell-1">
+              <div>
+                <h3>Skilled Trades</h3>
+                <p>CNC Machinists, Millwrights, Welders, and Industrial Electricians.</p>
+              </div>
+              <a href="#" onclick="switchPage('services')" style="color: var(--sf-text); font-weight: 700; text-decoration: none;">Learn more &rarr;</a>
+              
+              <div class="anim-spec">
+                [SCROLL TRIGGER REVEAL]<br>
+                - Reveal: Slides in from the left on scroll. Opacity 0 -> 1, x: -30px -> 0. Easing: cubic-bezier(0.22, 1, 0.36, 1).<br>
+                - Hover: Smooth scale lift (1.02x) and shadow depth increase.
+              </div>
+            </div>
+            <div class="bento-cell" data-spec="bento-cell-2">
+              <div>
+                <h3>Rapid Placement</h3>
+                <p>Reduced search-to-hire window for key operational roles.</p>
+              </div>
+              
+              <div class="anim-spec">
+                [HOVER MOTION]<br>
+                - On hover: Text content slightly drifts up (y: -4px) with a clean transition.
+              </div>
+            </div>
+            <div class="bento-cell" data-spec="bento-cell-3">
+              <div>
+                <h3>Ontario Focus</h3>
+                <p>Deeper localized networking throughout Southern Ontario.</p>
+              </div>
+              
+              <div class="anim-spec">
+                [SCROLL TRIGGERS]<br>
+                - Staggered entry from right. Easing: outQuad.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT & PROCESS VIEW -->
+      <section id="page-about" class="mock-page">
+        <div class="about-layout">
+          <div>
+            <span class="eyebrow" data-spec="about-eyebrow">THE RECRUITMENT PARTNER</span>
+            <h1 class="page-title">Executive Trust, Solid Credibility</h1>
+            <p class="page-subhead">
+              Sarah Fell brings direct, industry-fluent connection to specialized operations recruitment. We do not do plain resume matching. We evaluate capability, career-fit, and organizational trajectory.
+            </p>
+            
+            <div class="anim-spec">
+              [TEXT SCALE REVEAL]<br>
+              - Headline: Slow, high-prestige line-reveal. Easing: slow-spring.
+            </div>
+          </div>
+          <div class="about-visual" data-spec="about-visual-block">
+            <span style="font-weight: 700; color: var(--sf-text-muted);">Portrait / Team Narrative Visual</span>
+            
+            <div class="anim-spec">
+              [PARALLAX / SCROLL SPEED]<br>
+              - Parallax: Moves slightly slower than page scroll (speed factor: 0.85) to create a sense of mechanical depth.
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-section">
+          <span class="eyebrow">HOW WE WORK</span>
+          <h2 style="font-size: 2.2rem; font-family: var(--font-display); font-weight: 700; margin-bottom: 2rem;">Our Process</h2>
+          
+          <div class="process-timeline">
+            <div class="process-step" data-spec="step-block-1">
+              <div class="step-number">01</div>
+              <div class="step-content">
+                <h3>Intake & Target Alignment</h3>
+                <p>We screen the operational pain points, tools, and technical requirements before sourcing begins.</p>
+              </div>
+              
+              <div class="anim-spec">
+                [TIMELINE REVEAL]<br>
+                - Active Step highlight: Scroll position scrub triggers highlight on left number line when item matches viewport center.
+              </div>
+            </div>
+            
+            <div class="process-step" data-spec="step-block-2">
+              <div class="step-number">02</div>
+              <div class="step-content">
+                <h3>Vetted Matching</h3>
+                <p>Evaluating candidate technical proficiency and career alignment with transparency.</p>
+              </div>
+              
+              <div class="anim-spec">
+                [FADE REVEAL]<br>
+                - Timeline sequential highlight shift.
+              </div>
+            </div>
+            
+            <div class="process-step" data-spec="step-block-3">
+              <div class="step-number">03</div>
+              <div class="step-content">
+                <h3>Successful Landing</h3>
+                <p>Safe onboard transitions ensuring candidates settle into operational flows immediately.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SERVICES & INDUSTRIES VIEW -->
+      <section id="page-services" class="mock-page">
+        <div class="services-intro">
+          <span class="eyebrow">CAPABILITIES</span>
+          <h1 class="page-title">Sectors We Serve</h1>
+          <p class="page-subhead">
+            While industrial manufacturing, automotive, and heavy trade placements are our core Specializations, we actively support hiring across logistics, supply chain, and engineering operations.
+          </p>
+        </div>
+
+        <div class="industry-grid">
+          <div class="industry-card" data-spec="ind-card-1">
+            <h3>Industrial Manufacturing</h3>
+            <p>Hiring key plant supervisors, machining specialists, and operational leaders.</p>
+            
+            <div class="anim-spec">
+              [GRID STAGGER REVEAL]<br>
+              - Animation: Entry reveal staggered by index (+60ms delay per column). Easing: cubic-bezier(0.16, 1, 0.3, 1).
+            </div>
+          </div>
+          <div class="industry-card" data-spec="ind-card-2">
+            <h3>Skilled Trades</h3>
+            <p>Millwrights, toolmakers, certified welders, and industrial maintenance teams.</p>
+            
+            <div class="anim-spec">
+              [GRID STAGGER REVEAL]<br>
+              - Stagger step 2.
+            </div>
+          </div>
+          <div class="industry-card" data-spec="ind-card-3">
+            <h3>Logistics & Supply</h3>
+            <p>Warehouse supervisors, scheduling coordinators, and distribution leads.</p>
+            
+            <div class="anim-spec">
+              [GRID STAGGER REVEAL]<br>
+              - Stagger step 3.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. JOBS PORTAL VIEW -->
+      <section id="page-jobs" class="mock-page">
+        <div class="jobs-header">
+          <div>
+            <span class="eyebrow">CAREERS</span>
+            <h1 class="page-title" style="margin-bottom: 0.5rem;">Find Your Next Role</h1>
+            <p style="color: var(--sf-text-muted);">Browse current opportunities or submit your resume.</p>
+          </div>
+          <input type="text" class="search-bar" placeholder="Search roles (e.g. CNC, Millwright)..." data-spec="job-search">
+        </div>
+
+        <div class="job-list">
+          <div class="job-row" data-spec="job-row-1">
+            <div>
+              <div class="job-title">Industrial Maintenance Millwright</div>
+              <div style="font-size: 0.85rem; color: var(--sf-text-muted); font-weight: 600; margin-top: 0.25rem;">Manufacturing Division</div>
+            </div>
+            <div class="job-location">Belleville, ON</div>
+            <div class="job-location">Full-Time</div>
+            <button class="btn-secondary" onclick="switchPage('booking')">Apply Now</button>
+            
+            <div class="anim-spec">
+              [ROW ACCORDION OR HOVER]<br>
+              - Hover state: Background shifts from white (#FFFFFF) to clean off-white (#EFEDEF). No green outlines or halos.
+            </div>
+          </div>
+          
+          <div class="job-row" data-spec="job-row-2">
+            <div>
+              <div class="job-title">CNC Set-Up Operator</div>
+              <div style="font-size: 0.85rem; color: var(--sf-text-muted); font-weight: 600; margin-top: 0.25rem;">Precision Tools</div>
+            </div>
+            <div class="job-location">Kingston, ON</div>
+            <div class="job-location">Full-Time</div>
+            <button class="btn-secondary" onclick="switchPage('booking')">Apply Now</button>
+          </div>
+          
+          <div class="job-row" data-spec="job-row-3">
+            <div>
+              <div class="job-title">Production Supervisor</div>
+              <div style="font-size: 0.85rem; color: var(--sf-text-muted); font-weight: 600; margin-top: 0.25rem;">Automotive Operations</div>
+            </div>
+            <div class="job-location">Peterborough, ON</div>
+            <div class="job-location">Full-Time</div>
+            <button class="btn-secondary" onclick="switchPage('booking')">Apply Now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BOOK A CALL / HIRE TALENT VIEW -->
+      <section id="page-booking" class="mock-page">
+        <div class="conversion-layout">
+          <div>
+            <span class="eyebrow">CONVERSION PORTAL</span>
+            <h1 class="page-title">Align Your Team Strategy</h1>
+            <p class="page-subhead">
+              Book a brief operational alignment session to map out your upcoming hiring pipeline.
+            </p>
+            
+            <form onsubmit="event.preventDefault(); alert('Mockup form submitted!');">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" class="form-input" placeholder="Sarah Fell">
+              </div>
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" class="form-input" placeholder="Top Tier Operations">
+              </div>
+              <div class="form-group">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" class="form-input" placeholder="sf@toptier.com">
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top: 1rem;">Submit Inquiry</button>
+            </form>
+          </div>
+
+          <div class="booking-scrim" data-spec="cal-com-scrim">
+            <div class="booking-calendar-graphic"></div>
+            <h3 style="font-family: var(--font-sans); font-weight: 600; font-size: 1.1rem;">Integrated Booking Portal (Cal.com)</h3>
+            <p style="font-size: 0.9rem; color: var(--sf-text-muted); margin-top: 0.5rem;">Select an available time directly in the calendar above.</p>
+            
+            <div class="anim-spec">
+              [CALENDAR LOAD SYSTEM]<br>
+              - Integration: Load Cal.com widget in a smooth skeletal panel container.<br>
+              - Animation: Shimmer effect overlay during widget connection.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Footer -->
+      <footer style="margin-top: 6rem; border-top: 1px solid var(--sf-glass-border); padding-top: 3rem; display: flex; justify-content: space-between; align-items: center; padding-bottom: 2rem;">
+        <span style="font-size: 0.85rem; color: var(--sf-text-muted); font-weight: 500;">&copy; 2026 Staffing Solutions by Sarah Fell. All rights reserved.</span>
+        <span style="font-size: 0.85rem; color: var(--sf-text-muted); font-weight: 600;">Designed with Executive Trust</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // Tab switching routing
+    function switchPage(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.mock-page');
+      pages.forEach(p => p.classList.remove('active'));
+
+      // Deactivate all sidebar nav items
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(n => n.classList.remove('active'));
+
+      // Show requested page
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      // Highlight active nav item
+      const activeNav = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+      if (activeNav) activeNav.classList.add('active');
+
+      // Scroll main content viewport back to top
+      window.scrollTo(0, 0);
+    }
+
+    // Toggle animation overlays
+    function toggleSpecs() {
+      const isChecked = document.getElementById('specToggle').checked;
+      const main = document.getElementById('mockViewport');
+      
+      if (isChecked) {
+        main.classList.add('show-specs');
+      } else {
+        main.classList.remove('show-specs');
+      }
+    }
+  </script>
+</body>
+</html>

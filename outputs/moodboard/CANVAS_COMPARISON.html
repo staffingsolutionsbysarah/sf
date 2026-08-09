@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canvas Comparison — Veridian Obsidian vs Warm Editorial</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #0b0c0e;
+    color: #e8e8e8;
+    padding: 40px 24px 80px;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1500px; margin: 0 auto; }
+  h1 {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .sub { color: #9a9da3; font-size: 15px; margin-bottom: 32px; max-width: 900px; line-height: 1.5; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #14161a; border: 1px solid #262a31; border-radius: 20px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid #262a31;
+  }
+  .card-head h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-head .tag { font-size: 12.5px; color: #9a9da3; margin-top: 4px; }
+
+  /* Reference image strip */
+  .ref { padding: 16px; background: #101216; border-bottom: 1px solid #262a31; }
+  .ref img { width: 100%; display: block; border-radius: 12px; }
+
+  /* Live scene mock */
+  .scene { position: relative; padding: 0; }
+  .scene-label {
+    position: absolute; top: 14px; left: 14px; z-index: 3;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    background: rgba(0,0,0,0.55); padding: 5px 10px; border-radius: 99px;
+    backdrop-filter: blur(6px);
+  }
+  .scene-inner { position: relative; overflow: hidden; }
+
+  /* ============ VERIDIAN SCENE ============ */
+  .veridian .scene-inner { background: #070709; min-height: 640px; }
+  .veridian .orb { position: absolute; border-radius: 50%; filter: blur(110px); pointer-events: none; }
+  .veridian .orb-sage { width: 620px; height: 620px; background: radial-gradient(circle, #1C2E26 0%, rgba(28,46,38,0) 68%); top: -160px; left: -140px; }
+  .veridian .orb-sage2 { width: 720px; height: 720px; background: radial-gradient(circle, #1C2E26 0%, rgba(28,46,38,0) 70%); bottom: -220px; right: -180px; opacity: 0.7; }
+  .veridian .gridline { position: absolute; left: 8%; right: 8%; height: 1px; top: 72%; background: linear-gradient(90deg, transparent, rgba(52,211,153,0.18), rgba(212,175,55,0.22), rgba(52,211,153,0.18), transparent); }
+
+  .v-content { position: relative; z-index: 2; padding: 90px 48px 60px; }
+  .v-kicker { color: #94a3b8; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .v-title {
+    font-size: 46px; font-weight: 800; color: #f8fafc; letter-spacing: -0.03em;
+    line-height: 1.05; margin: 18px 0 8px;
+  }
+  .v-title .gold { background: linear-gradient(120deg, #f8fafc, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-style: italic; font-family: Georgia, serif; font-weight: 400; }
+  .v-sub { color: #94a3b8; font-size: 15.5px; max-width: 420px; line-height: 1.55; margin-bottom: 32px; }
+
+  .v-glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(45,64,54,0.3);
+    border-radius: 24px;
+    padding: 26px 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), 0 0 30px rgba(28,46,38,0.3);
+    display: inline-block;
+    margin-bottom: 26px;
+  }
+  .v-glass .label { color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
+  .v-glass .row { display: flex; gap: 8px; align-items: center; color: #f8fafc; font-size: 15px; font-weight: 600; }
+  .v-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,0.7); }
+  .v-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 99px; font-size: 14px; font-weight: 700;
+    color: #070709; background: #f8fafc;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  .v-chip .plus { color: #1C2E26; font-weight: 900; }
+
+  /* ============ WARM EDITORIAL SCENE ============ */
+  .warm .scene-inner { background: #F2EEE7; min-height: 640px; }
+  .warm .w-lightband { position: absolute; inset: 0; background: radial-gradient(120% 90% at 15% 10%, #ffffff 0%, rgba(242,238,231,0) 60%); pointer-events: none; }
+  .warm .w-floorline { position: absolute; left: 6%; right: 6%; height: 1px; top: 74%; background: linear-gradient(90deg, transparent, #A68F62, transparent); opacity: 0.6; }
+
+  .w-content { position: relative; z-index: 2; padding: 90px 48px 60px; }
+  .w-kicker { color: #777974; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+  .w-title {
+    font-size: 46px; font-weight: 700; color: #151918; letter-spacing: -0.03em;
+    line-height: 1.05; margin: 18px 0 8px;
+  }
+  .w-title .metal { color: #A68F62; font-style: italic; font-family: Georgia, serif; font-weight: 400; }
+  .w-sub { color: #777974; font-size: 15.5px; max-width: 420px; line-height: 1.55; margin-bottom: 32px; }
+
+  .w-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 26px 28px;
+    box-shadow: 0 24px 60px rgba(21,25,24,0.14);
+    display: inline-block;
+    margin-bottom: 26px;
+    border: 1px solid rgba(21,25,24,0.06);
+  }
+  .w-card .label { color: #777974; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
+  .w-card .row { display: flex; gap: 8px; align-items: center; color: #151918; font-size: 15px; font-weight: 700; }
+  .w-dot { width: 8px; height: 8px; border-radius: 50%; background: #3D7A65; }
+  .w-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 99px; font-size: 14px; font-weight: 700;
+    color: #F2EEE7; background: #151918;
+    box-shadow: 0 10px 26px rgba(21,25,24,0.2);
+  }
+
+  /* Token strip */
+  .tokens { padding: 18px 22px 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tok {
+    display: flex; align-items: center; gap: 8px;
+    background: #101216; border: 1px solid #262a31; border-radius: 12px; padding: 8px 12px;
+    font-size: 12px; color: #c6c9ce;
+  }
+  .tok .box { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
+  .tok code { color: #8f939a; font-family: ui-monospace, monospace; }
+
+  .foot { margin-top: 28px; color: #777a80; font-size: 13.5px; line-height: 1.6; max-width: 1100px; }
+  .foot b { color: #c6c9ce; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Canvas Comparison <span style="font-size:13px;font-weight:600;color:#34D399;">· LOCKED 2026-08-01 · Veridian Gold</span></h1>
+  <p class="sub">Veridian Gold is locked: Velvet Deep `#1C2E26`, Matte Obsidian `#070709`, Ice Emerald `#34D399`, Brushed Champagne `#D4AF37`. Light-first immersive canvas with layered dark contrast. Fonts: Instrument Sans + Instrument Serif + Space Mono.</p>
+
+  <div class="cols">
+
+    <!-- VERIDIAN -->
+    <div class="card veridian">
+      <div class="card-head">
+        <h2>Veridian Glass</h2>
+        <div class="tag">Dark obsidian canvas · sage ambient depth · gold sparse text accent</div>
+      </div>
+      <div class="ref">
+        <img src="veridian-reference.png" alt="Veridian Glass mood board reference">
+      </div>
+      <div class="scene">
+        <div class="scene-label">Live render</div>
+        <div class="scene-inner">
+          <div class="orb orb-sage"></div>
+          <div class="orb orb-sage2"></div>
+          <div class="gridline"></div>
+          <div class="v-content">
+            <div class="v-kicker">Staffing Solutions by Sarah</div>
+            <div class="v-title">The right person<br>changes the whole <span class="gold">system.</span></div>
+            <div class="v-sub">Manufacturing, skilled trades, construction and operations. One spatial working world, end to end.</div>
+            <div class="v-glass">
+              <div class="label">Live placement</div>
+              <div class="row"><span class="v-dot"></span> CNC Machinist · Belleville, ON</div>
+              <div class="row" style="margin-top:6px;"><span class="v-dot"></span> Maintenance Supervisor · Kingston, ON</div>
+            </div>
+            <div class="v-chip"><span class="plus">→</span> Start a search</div>
+          </div>
+        </div>
+      </div>
+      <div class="tokens">
+        <div class="tok"><div class="box" style="background:#070709;border:1px solid #333;"></div>Obsidian <code>#070709</code></div>
+        <div class="tok"><div class="box" style="background:#1C2E26;"></div>Sage <code>#1C2E26</code></div>
+        <div class="tok"><div class="box" style="background:#34D399;"></div>Emerald <code>#34D399</code></div>
+        <div class="tok"><div class="box" style="background:#D4AF37;"></div>Gold <code>#D4AF37</code></div>
+        <div class="tok"><div class="box" style="background:#f8fafc;"></div>Type <code>#f8fafc</code></div>
+      </div>
+    </div>
+
+    <!-- WARM EDITORIAL -->
+    <div class="card warm">
+      <div class="card-head">
+        <h2>Warm Editorial</h2>
+        <div class="tag">Warm light canvas · deep field + warm bone · brushed metal detail</div>
+      </div>
+      <div class="ref">
+        <img src="storyboard-reference.png" alt="Locked warm editorial storyboard reference">
+      </div>
+      <div class="scene">
+        <div class="scene-label">Live render</div>
+        <div class="scene-inner">
+          <div class="w-lightband"></div>
+          <div class="w-floorline"></div>
+          <div class="w-content">
+            <div class="w-kicker">Staffing Solutions by Sarah</div>
+            <div class="w-title">The right person<br>changes the whole <span class="metal">system.</span></div>
+            <div class="w-sub">Manufacturing, skilled trades, construction and operations. One spatial working world, end to end.</div>
+            <div class="w-card">
+              <div class="label">Live placement</div>
+              <div class="row"><span class="w-dot"></span> CNC Machinist · Belleville, ON</div>
+              <div class="row" style="margin-top:6px;"><span class="w-dot"></span> Maintenance Supervisor · Kingston, ON</div>
+            </div>
+            <div class="w-chip">→ Start a search</div>
+          </div>
+        </div>
+      </div>
+      <div class="tokens">
+        <div class="tok"><div class="box" style="background:#151918;"></div>Deep field <code>#151918</code></div>
+        <div class="tok"><div class="box" style="background:#292F2F;"></div>Graphite <code>#292F2F</code></div>
+        <div class="tok"><div class="box" style="background:#ECE7DE;border:1px solid #888;"></div>Bone <code>#ECE7DE</code></div>
+        <div class="tok"><div class="box" style="background:#A68F62;"></div>Metal <code>#A68F62</code></div>
+        <div class="tok"><div class="box" style="background:#3D7A65;"></div>Signal <code>#3D7A65</code></div>
+        <div class="tok"><div class="box" style="background:#F2EEE7;border:1px solid #888;"></div>Light <code>#F2EEE7</code></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <b>Veridian Glass</b> = the Antigravity mood board you approved (obsidian canvas, sage ambient glow as light volumes only, gold as rare text accent, one emerald live dot). Dark, premium, continuous.
+    <br><br>
+    <b>Warm Editorial</b> = the current locked storyboard (warm bone daylight, deep field thresholds, brushed metal precision detail). Light, quiet, editorial.
+  </div>
+</div>
+</body>
+</html>

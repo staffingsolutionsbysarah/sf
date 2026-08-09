@@ -6,3 +6,12 @@ logs/
 Assets/*.mp4
 **/*.blend
 **/*.glb
+
+# Local agent and browser tooling state
+.agents/
+.claude/
+.codex/
+.mcp.json
+.playwright-mcp/
+.stitch/
+.tmp-instatic-qa-*.png
